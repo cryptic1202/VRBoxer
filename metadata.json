@@ -1,0 +1,6 @@
+{
+  "name": "VR Boxer",
+  "description": "VR boxing dodge simulator in stereoscopic landscape mode controlled completely hands-free via head tracking, gaze dwell, and head nod/shake gestures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
