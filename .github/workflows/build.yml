@@ -19,17 +19,18 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Создание файла ключа для проекта
-      run: echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > my-upload-key.jks
+    - name: Подготовка ключа подписи
+      run: |
+        echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > my-upload-key.jks
+        keytool -changealias -keystore my-upload-key.jks -alias "${{ secrets.ALIAS }}" -destalias upload -storepass "${{ secrets.KEY_STORE_PASSWORD }}"
 
     - name: Настройка Gradle
       uses: gradle/actions/setup-gradle@v4
 
     - name: Сборка подписанного Release APK
       env:
-        KEYSTORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+        STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
         KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        KEY_ALIAS: ${{ secrets.ALIAS }}
       run: gradle assembleRelease
 
     - name: Загрузка готового APK
